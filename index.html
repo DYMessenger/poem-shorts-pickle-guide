@@ -103,7 +103,7 @@
   }
   .hero-inner{max-width:var(--maxw);margin:0 auto;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(15rem,.8fr);gap:1.6rem;align-items:start}
   .eyebrow{font-size:.82rem;letter-spacing:.06em;color:#e6d3a6;font-weight:700;margin-bottom:.6rem}
-  .hero h1{font-size:2.1rem;line-height:1.34;font-weight:800;letter-spacing:-.02em;margin-bottom:.6rem;color:#fff}
+  .hero h1{font-size:min(2.1rem,58px);line-height:1.34;font-weight:800;letter-spacing:-.02em;margin-bottom:.6rem;color:#fff}
   .hero h1 .hl{color:#f2d795}
   .hero-sub{font-size:1.02rem;color:#ece4d1;line-height:1.75}
   .quote{
@@ -164,7 +164,7 @@
     width:2.1rem;height:2.1rem;border-radius:50%;
     background:var(--gold-line);color:#2a2100;font-weight:900;font-size:.95rem;flex:none;
   }
-  .sec-head h2{font-size:1.22rem;line-height:1.4;font-weight:800;color:#fff;letter-spacing:-.01em}
+  .sec-head h2{font-size:min(1.22rem,32px);line-height:1.4;font-weight:800;color:#fff;letter-spacing:-.01em}
   .sec-head .sub{flex-basis:100%;font-size:.82rem;color:#d9c79d;line-height:1.6;margin-top:.1rem}
   .sec-head .time{
     margin-left:auto;font-size:.76rem;font-weight:800;color:#2a2100;
@@ -176,7 +176,7 @@
     box-shadow:var(--shadow);padding:1rem 1.05rem 1.1rem;margin-bottom:.85rem;
   }
   .card > h3{
-    font-size:1.05rem;color:var(--deep);font-weight:800;line-height:1.45;
+    font-size:min(1.05rem,27px);color:var(--deep);font-weight:800;line-height:1.45;
     display:flex;align-items:center;gap:.5rem;flex-wrap:wrap;margin-bottom:.5rem;
   }
   .card > h3 .tag{
@@ -238,7 +238,7 @@
   .poem .pl{
     display:block;
     font-family:"Nanum Myeongjo","Batang","바탕","Apple SD Gothic Neo",serif;
-    font-size:1.22rem;line-height:1.75;color:#f8e7b8;letter-spacing:.02em;font-weight:700;
+    font-size:min(1.22rem,34px);line-height:1.75;color:#f8e7b8;letter-spacing:.02em;font-weight:700;
   }
   .poem .pl.y{color:#f6d25e}
   .poem .by{display:block;margin-top:.7rem;font-size:.82rem;color:#d9c79d;line-height:1.6}
@@ -316,7 +316,7 @@
   /* ============ FAQ ============ */
   .faq{display:grid;gap:.55rem}
   .faq details{background:#fffdf6;border:2px solid var(--line);border-radius:12px;padding:.6rem .85rem}
-  .faq summary{cursor:pointer;font-weight:800;color:var(--deep);font-size:.95rem;line-height:1.65;list-style:none;position:relative;padding-right:1.6rem}
+  .faq summary{cursor:pointer;font-weight:800;color:var(--deep);font-size:min(.95rem,25px);line-height:1.65;list-style:none;position:relative;padding-right:1.6rem}
   .faq summary::-webkit-details-marker{display:none}
   .faq summary::before{content:"Q. ";color:var(--clay)}
   .faq summary::after{content:"＋";position:absolute;right:.1rem;top:0;color:var(--clay);font-weight:900}
@@ -330,7 +330,7 @@
     background:linear-gradient(150deg,#123b36,#1b524a);color:#fdf8ec;border-radius:var(--radius);
     border:2px solid var(--gold-line);padding:1.1rem 1.1rem 1.2rem;text-align:center;margin-bottom:.9rem;
   }
-  .closing .big{font-size:1.15rem;font-weight:800;line-height:1.65;color:#f7e6bb}
+  .closing .big{font-size:min(1.15rem,30px);font-weight:800;line-height:1.65;color:#f7e6bb}
   .closing .three{display:grid;gap:.45rem;margin-top:.85rem;text-align:left}
   .closing .three div{background:rgba(255,255,255,.08);border:1px solid rgba(220,196,138,.4);border-radius:10px;padding:.55rem .75rem;font-size:.92rem;line-height:1.7}
   .closing .three b{color:#f7e6bb}
@@ -833,7 +833,7 @@
 <script>
 (function () {
   var KEY = "poem-shorts-pickle-fontsize";
-  var MIN = 18, MAX = 44, STEP = 2, DEF = 20;
+  var MIN = 18, MAX = 40, STEP = 2, DEF = 20;
   var root = document.documentElement;
   var pct = document.getElementById("fontPct");
   var down = document.getElementById("fontDown");
