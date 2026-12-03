@@ -275,7 +275,7 @@
   .fixlist li .fx{flex:1 1 12rem;min-width:0}
   .fixlist li .fx b{color:var(--deep)}
   .fixlist li .copy{flex:0 0 auto;min-width:4.6rem;justify-content:center}
-  .fixlist li .why{flex:1 1 100%;font-size:.82rem;color:var(--muted);line-height:1.6;border-top:1px dashed var(--line);padding-top:.35rem"
+  .fixlist li .why{flex:1 1 100%;font-size:.82rem;color:var(--muted);line-height:1.6;border-top:1px dashed var(--line);padding-top:.35rem}
 
   /* ============ 쇼츠 미리보기 ============ */
   .preview{display:grid;grid-template-columns:minmax(0,16rem) minmax(0,1fr);gap:1.4rem;align-items:start;justify-items:stretch}
@@ -410,9 +410,9 @@
     .flow-list{grid-template-columns:repeat(2,minmax(0,1fr))}
     .sec-head h2{font-size:1.1rem}
     .sec-head .time{margin-left:0}
-    .fixlist li{grid-template-columns:1fr}
-    .fixlist li .copy{grid-column:1/2;justify-self:start}
-    .fixlist li .why{grid-column:1/2}
+    .fixlist li{display:flex}
+    .fixlist li .fx{flex:1 1 100%}
+    .fixlist li .copy{flex:0 0 auto}
     .short-frame{max-width:13rem}
   }
   @media screen and (max-width:26rem){
