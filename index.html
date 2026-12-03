@@ -1,0 +1,935 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#123b36">
+<meta name="description" content="현정 시인님과 시니어 창작자를 위한 피클 AI 시범 안내 — 시 한 편으로 시화·낭송·유튜브 쇼츠까지, 복잡한 편집 앱 없이 말 한마디로. 그대로 복사해 쓰는 주문 문장과 큰 글씨 화면.">
+<title>시 한 편으로 유튜브 쇼츠까지 · 피클 AI 시범 안내</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='18' fill='%23123b36'/%3E%3Ctext x='50' y='70' font-size='58' text-anchor='middle' fill='%23f2d795'%3E%E8%A9%A9%3C/text%3E%3C/svg%3E">
+<style>
+  :root{
+    --paper:#fffdf6;
+    --cream:#f6efdf;
+    --hanji:#f3ead2;
+    --deep:#123b36;
+    --deep2:#1b524a;
+    --teal:#0f6a60;
+    --teal-bg:#e7f2ef;
+    --clay:#9c3f22;
+    --clay-bg:#fbeee8;
+    --gold:#7d5a0f;
+    --gold-line:#dcc48a;
+    --gold-bg:#fbf3dd;
+    --ink:#1a1a17;
+    --muted:#48443a;
+    --line:#ddd3bd;
+    --radius:18px;
+    --shadow:0 1px 2px rgba(18,59,54,.06), 0 10px 24px rgba(18,59,54,.09);
+    --maxw:58rem;
+    --base:20px;
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  html{
+    font-size:var(--base);
+    -webkit-text-size-adjust:100%;
+    scroll-behavior:smooth;
+    scroll-padding-top:6.4rem;
+  }
+  body{
+    margin:0;
+    background:
+      radial-gradient(900px 320px at 8% 0%, rgba(220,196,138,.16), transparent 60%),
+      radial-gradient(700px 280px at 100% 30%, rgba(155,120,60,.08), transparent 60%),
+      var(--cream);
+    color:var(--ink);
+    font-family:"Malgun Gothic","맑은 고딕","Apple SD Gothic Neo","Noto Sans KR","Nanum Gothic",system-ui,-apple-system,sans-serif;
+    font-size:1rem;
+    line-height:1.85;
+    letter-spacing:-0.01em;
+    word-break:keep-all;
+    overflow-wrap:break-word;
+  }
+  h1,h2,h3,h4,p,ul,ol,figure,blockquote,dl,dd{margin:0}
+  ul,ol{padding:0;list-style:none}
+  button{font:inherit;color:inherit;cursor:pointer}
+  a{color:var(--teal)}
+  :focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:6px}
+  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
+  /* ============ 위쪽 고정 바 ============ */
+  .topbar{
+    position:sticky;top:0;z-index:50;
+    background:rgba(18,59,54,.98);
+    color:#fdf8ec;
+    border-bottom:2px solid var(--gold-line);
+    box-shadow:0 3px 12px rgba(0,0,0,.18);
+  }
+  .topbar-inner{
+    max-width:var(--maxw);margin:0 auto;padding:.45rem .8rem;
+    display:flex;align-items:center;gap:.5rem 1rem;flex-wrap:wrap;
+  }
+  .brand{font-size:.8rem;line-height:1.45;color:#e6d3a6;flex:1 1 12rem;min-width:0}
+  .brand b{color:#fff;font-weight:700}
+  .tools{margin-left:auto;display:flex;align-items:center;gap:.4rem;flex-wrap:wrap}
+  .fontctl{
+    display:flex;align-items:center;gap:.3rem;
+    background:rgba(255,255,255,.10);
+    border:1px solid rgba(220,196,138,.45);
+    border-radius:999px;padding:.2rem .3rem .2rem .7rem;
+  }
+  .fontctl .label{font-size:.72rem;color:#efe3c6;white-space:nowrap}
+  .fontctl button,#printBtn{
+    min-width:2.9rem;min-height:2.6rem;border-radius:999px;
+    border:1px solid rgba(255,255,255,.40);
+    background:#fdf8ec;color:var(--deep);
+    font-weight:700;font-size:.95rem;line-height:1;
+    display:inline-flex;align-items:center;justify-content:center;
+    padding:0 .6rem;
+  }
+  .fontctl button:disabled{opacity:.45;cursor:default}
+  #fontPct{min-width:3.4rem;text-align:center;font-size:.8rem;color:#fffaef;background:transparent;border:0;padding:0}
+  #printBtn{gap:.35rem;font-size:.85rem;background:var(--gold-line);color:#2a2100;border-color:#efe0bc}
+  #printBtn:hover,.fontctl button:hover{filter:brightness(1.04)}
+
+  /* ============ 머리글 ============ */
+  .hero{
+    background:
+      radial-gradient(1200px 420px at 88% -12%, rgba(220,196,138,.22), transparent 60%),
+      linear-gradient(160deg,#123b36 0%,#17493f 58%,#0e332e 100%);
+    color:#fdf8ec;
+    border-bottom:3px solid var(--gold-line);
+    padding:2.1rem 1.05rem 2.2rem;
+  }
+  .hero-inner{max-width:var(--maxw);margin:0 auto;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(15rem,.8fr);gap:1.6rem;align-items:start}
+  .eyebrow{font-size:.82rem;letter-spacing:.06em;color:#e6d3a6;font-weight:700;margin-bottom:.6rem}
+  .hero h1{font-size:2.1rem;line-height:1.34;font-weight:800;letter-spacing:-.02em;margin-bottom:.6rem;color:#fff}
+  .hero h1 .hl{color:#f2d795}
+  .hero-sub{font-size:1.02rem;color:#ece4d1;line-height:1.75}
+  .quote{
+    margin-top:1.05rem;padding:.55rem 0 .55rem .9rem;
+    border-left:4px solid var(--gold-line);
+    color:#f6ead0;font-size:.95rem;line-height:1.75;
+  }
+  .hero-art{
+    background:#fffdf6;color:var(--ink);border:2px solid var(--gold-line);
+    border-radius:var(--radius);box-shadow:var(--shadow);padding:.85rem .9rem 1rem;text-align:center;
+  }
+  .hero-art .cap{font-size:.78rem;color:var(--muted);line-height:1.55}
+  .poem-mini{
+    margin:.35rem auto .25rem;max-width:11rem;
+    background:linear-gradient(165deg,#22463f,#123b36 55%,#0c2b27);
+    border-radius:10px;padding:.7rem .6rem .8rem;border:1px solid #0a2622;
+  }
+  .poem-mini span{display:block;color:#f6d25e;font-family:"Nanum Myeongjo","Batang","바탕",serif;font-size:.9rem;line-height:1.5;font-weight:700}
+  .poem-mini .t{font-size:.62rem;color:#d9c79d;letter-spacing:.08em;margin-bottom:.35rem}
+  .hero-meta{margin-top:1.2rem;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem}
+  .hero-meta div{background:rgba(255,255,255,.07);border:1px solid rgba(220,196,138,.38);border-radius:12px;padding:.5rem .7rem}
+  .hero-meta dt{font-size:.72rem;color:#d9c79d;letter-spacing:.04em}
+  .hero-meta dd{margin:.1rem 0 0;font-size:.9rem;color:#fff;font-weight:700;line-height:1.5}
+
+  /* ============ 흐름 띠 ============ */
+  .sheet{max-width:var(--maxw);margin:-1.15rem auto 0;padding:0 1.05rem}
+  .flow{
+    background:#fffdf6;border:2px solid var(--line);border-radius:var(--radius);
+    box-shadow:var(--shadow);padding:.9rem 1rem 1rem;
+  }
+  .flow h2{font-size:.95rem;color:var(--deep);display:flex;align-items:center;gap:.5rem;flex-wrap:wrap;margin-bottom:.65rem}
+  .pill{display:inline-block;background:var(--deep);color:#fdf8ec;border-radius:999px;padding:.1rem .6rem;font-size:.72rem;font-weight:700;letter-spacing:.02em}
+  .flow-list{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.45rem}
+  .flow-list li{
+    background:#faf6e9;border:1px solid var(--line);border-radius:12px;
+    padding:.5rem .55rem;font-size:.84rem;line-height:1.5;position:relative;
+  }
+  .flow-list .n{
+    display:inline-flex;align-items:center;justify-content:center;
+    width:1.7rem;height:1.7rem;border-radius:50%;background:var(--teal);color:#fff;
+    font-weight:800;font-size:.8rem;margin-bottom:.25rem;
+  }
+  .flow-list b{display:block;color:var(--deep);font-size:.86rem;margin-bottom:.05rem}
+  .flow-note{margin-top:.7rem;font-size:.84rem;color:var(--muted);line-height:1.65}
+  .flow-note b{color:var(--deep)}
+
+  /* ============ 본문 ============ */
+  main{max-width:var(--maxw);margin:0 auto;padding:1.6rem 1.05rem 1rem}
+  section{margin-bottom:1.9rem;scroll-margin-top:6.4rem}
+  .sec-head{
+    display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;
+    background:var(--deep);color:#fdf8ec;
+    border-radius:14px;padding:.6rem .9rem;margin-bottom:.9rem;
+    border:1px solid #0a2622;
+  }
+  .sec-head .num{
+    display:inline-flex;align-items:center;justify-content:center;
+    width:2.1rem;height:2.1rem;border-radius:50%;
+    background:var(--gold-line);color:#2a2100;font-weight:900;font-size:.95rem;flex:none;
+  }
+  .sec-head h2{font-size:1.22rem;line-height:1.4;font-weight:800;color:#fff;letter-spacing:-.01em}
+  .sec-head .sub{flex-basis:100%;font-size:.82rem;color:#d9c79d;line-height:1.6;margin-top:.1rem}
+  .sec-head .time{
+    margin-left:auto;font-size:.76rem;font-weight:800;color:#2a2100;
+    background:var(--gold-line);border-radius:999px;padding:.15rem .6rem;white-space:nowrap;
+  }
+
+  .card{
+    background:#fffdf6;border:2px solid var(--line);border-radius:var(--radius);
+    box-shadow:var(--shadow);padding:1rem 1.05rem 1.1rem;margin-bottom:.85rem;
+  }
+  .card > h3{
+    font-size:1.05rem;color:var(--deep);font-weight:800;line-height:1.45;
+    display:flex;align-items:center;gap:.5rem;flex-wrap:wrap;margin-bottom:.5rem;
+  }
+  .card > h3 .tag{
+    font-size:.72rem;font-weight:800;color:#fff;background:var(--clay);
+    border-radius:999px;padding:.05rem .55rem;letter-spacing:.02em;
+  }
+  .card p{font-size:.94rem;line-height:1.8}
+  .card p + p{margin-top:.5rem}
+  .lead{font-size:.95rem;color:var(--muted);line-height:1.75}
+
+  .say{
+    border-left:5px solid var(--gold-line);background:var(--gold-bg);
+    border-radius:0 12px 12px 0;padding:.6rem .85rem;margin:.8rem 0 0;
+    font-size:.9rem;line-height:1.8;color:#3a2f10;
+  }
+  .say b{color:#5a4200}
+  .tip,.warn{border-radius:12px;padding:.65rem .85rem;margin:.8rem 0 0;font-size:.9rem;line-height:1.8}
+  .tip{background:var(--teal-bg);border:2px solid #b9d9d2;color:#0d3f39}
+  .warn{background:var(--clay-bg);border:2px solid #e8c2b3;color:#6d2a12}
+  .tip b,.warn b{font-weight:800}
+
+  /* ============ 비교 표 ============ */
+  .table-wrap{overflow-x:auto;margin-top:.2rem;border-radius:12px}
+  table{width:100%;border-collapse:collapse;font-size:.86rem;background:#fff;min-width:34rem}
+  th,td{border:1px solid var(--line);padding:.55rem .6rem;text-align:left;vertical-align:top;line-height:1.6}
+  th{background:#efe7d2;color:var(--deep);font-weight:800;font-size:.82rem}
+  th.pk{background:#dceee8}
+  td.pk{background:#f2f9f6}
+  tbody tr:nth-child(even) td{background:#fbf8ee}
+  tbody tr:nth-child(even) td.pk{background:#edf6f2}
+  td b{color:var(--deep)}
+  caption{caption-side:top;text-align:left;font-size:.8rem;color:var(--muted);padding:.2rem 0 .4rem}
+
+  /* ============ 단계 목록 ============ */
+  .steps{counter-reset:st;display:grid;gap:.55rem;margin-top:.45rem}
+  .steps > li{
+    counter-increment:st;position:relative;padding:.65rem .8rem .65rem 3rem;
+    background:#fff;border:2px solid var(--line);border-radius:12px;font-size:.92rem;line-height:1.75;
+  }
+  .steps > li::before{
+    content:counter(st);position:absolute;left:.6rem;top:.62rem;
+    width:1.8rem;height:1.8rem;border-radius:50%;background:var(--clay);color:#fff;
+    display:inline-flex;align-items:center;justify-content:center;font-weight:900;font-size:.85rem;
+  }
+  .steps > li b{color:var(--deep)}
+  .key{font-weight:800;background:#fff3c9;padding:0 .22rem;border-radius:4px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+
+  /* ============ 시 카드 ============ */
+  .poem{
+    background:
+      radial-gradient(600px 220px at 90% -10%, rgba(220,196,138,.28), transparent 60%),
+      linear-gradient(165deg,#1f463f,#123b36 60%,#0b2a26);
+    color:#fff;border:2px solid var(--gold-line);border-radius:var(--radius);
+    padding:1rem 1.05rem 1.05rem;margin:.2rem 0 .1rem;
+  }
+  .poem .pt{
+    font-size:.8rem;letter-spacing:.14em;color:#e6d3a6;font-weight:800;margin-bottom:.5rem;
+  }
+  .poem .pl{
+    display:block;
+    font-family:"Nanum Myeongjo","Batang","바탕","Apple SD Gothic Neo",serif;
+    font-size:1.22rem;line-height:1.75;color:#f8e7b8;letter-spacing:.02em;font-weight:700;
+  }
+  .poem .pl.y{color:#f6d25e}
+  .poem .by{display:block;margin-top:.7rem;font-size:.82rem;color:#d9c79d;line-height:1.6}
+  .poem-tools{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:.75rem}
+
+  .copy{
+    display:inline-flex;align-items:center;gap:.35rem;min-height:2.7rem;
+    padding:.4rem .9rem;border-radius:999px;border:2px solid var(--gold-line);
+    background:var(--gold-line);color:#2a1f00;font-weight:800;font-size:.86rem;line-height:1.25;
+    text-align:center;
+  }
+  .copy:hover{filter:brightness(1.05)}
+  .copy.copied{background:#7fd1a2;border-color:#7fd1a2;color:#06301a}
+  .copy.small{min-height:2.4rem;font-size:.82rem;padding:.3rem .75rem}
+  .copy.dark{background:var(--deep);border-color:var(--deep);color:#fff}
+
+  /* ============ 주문 문장 ============ */
+  .prompt{
+    background:#0f2f2a;color:#f4f7f2;border-radius:12px;
+    padding:.75rem .85rem .8rem;margin:.6rem 0 0;border:2px solid #08201d;
+  }
+  .prompt .ph{font-size:.76rem;color:#c9bfa6;letter-spacing:.03em;margin-bottom:.3rem}
+  .prompt .ph b{color:#f2d795}
+  .prompt p{font-size:.98rem;line-height:1.75;font-weight:700;color:#fff}
+  .prompt .copy{margin-top:.55rem}
+
+  /* ============ 고치기 목록 ============ */
+  .fixlist{display:grid;gap:.5rem;margin-top:.35rem}
+  .fixlist li{
+    background:#fff;border:2px solid var(--line);border-radius:12px;
+    padding:.55rem .7rem;display:grid;grid-template-columns:1fr auto;gap:.4rem .6rem;align-items:center;
+    font-size:.92rem;line-height:1.65;
+  }
+  .fixlist li .fx{grid-column:1/2}
+  .fixlist li .fx b{color:var(--deep)}
+  .fixlist li .copy{grid-column:2/3;min-width:5.4rem;justify-content:center}
+  .fixlist li .why{grid-column:1/3;font-size:.82rem;color:var(--muted);line-height:1.6;border-top:1px dashed var(--line);padding-top:.35rem}
+
+  /* ============ 쇼츠 미리보기 ============ */
+  .preview{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:1rem;align-items:center}
+  .short-frame{
+    width:100%;max-width:14.5rem;margin:0 auto;aspect-ratio:9/16;
+    background:
+      radial-gradient(80% 50% at 70% 10%, rgba(255,236,180,.20), transparent 60%),
+      linear-gradient(180deg,#2c5148 0%,#1a3d37 45%,#0d2a26 100%);
+    border:3px solid #0a2622;border-radius:16px;box-shadow:0 12px 26px rgba(0,0,0,.25);
+    color:#f6d25e;position:relative;overflow:hidden;
+    display:flex;flex-direction:column;justify-content:flex-end;
+    padding:.9rem .8rem 1.1rem;
+  }
+  .short-frame .st{position:absolute;top:.7rem;left:.8rem;font-size:.6rem;letter-spacing:.1em;color:#e6d3a6}
+  .short-frame .sl{display:block;font-family:"Nanum Myeongjo","Batang","바탕",serif;font-size:1rem;line-height:1.55;font-weight:700;text-shadow:0 1px 3px rgba(0,0,0,.5)}
+  .short-frame .bar{position:absolute;bottom:.45rem;left:.8rem;right:.8rem;height:.22rem;background:rgba(255,255,255,.35);border-radius:999px}
+  .short-frame .bar i{display:block;width:38%;height:100%;background:#ffd75e;border-radius:999px}
+  figcaption{font-size:.82rem;color:var(--muted);line-height:1.7;margin-top:.5rem}
+  .preview-txt h3{margin-bottom:.4rem}
+  .preview-txt ul{margin-top:.5rem;display:grid;gap:.35rem}
+  .preview-txt li{position:relative;padding-left:1.2rem;font-size:.9rem;line-height:1.7}
+  .preview-txt li::before{content:"·";position:absolute;left:.35rem;top:0;color:var(--clay);font-weight:900}
+
+  /* ============ 안전 ============ */
+  .oath{counter-reset:oath;display:grid;gap:.55rem}
+  .oath > li{
+    counter-increment:oath;position:relative;background:#fffdf6;border:2px solid var(--line);
+    border-left:7px solid var(--clay);border-radius:12px;padding:.65rem .8rem .65rem 3rem;
+    font-size:.92rem;line-height:1.75;
+  }
+  .oath > li::before{
+    content:counter(oath);position:absolute;left:.7rem;top:.62rem;width:1.85rem;height:1.85rem;border-radius:50%;
+    background:var(--clay);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-weight:900;font-size:.88rem;
+  }
+  .oath > li b{display:block;color:var(--deep);font-size:.96rem;margin-bottom:.1rem}
+
+  /* ============ FAQ ============ */
+  .faq{display:grid;gap:.55rem}
+  .faq details{background:#fffdf6;border:2px solid var(--line);border-radius:12px;padding:.6rem .85rem}
+  .faq summary{cursor:pointer;font-weight:800;color:var(--deep);font-size:.95rem;line-height:1.65;list-style:none;position:relative;padding-right:1.6rem}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::before{content:"Q. ";color:var(--clay)}
+  .faq summary::after{content:"＋";position:absolute;right:.1rem;top:0;color:var(--clay);font-weight:900}
+  .faq details[open] summary::after{content:"－"}
+  .faq details[open] summary{border-bottom:1px solid var(--line);padding-bottom:.4rem;margin-bottom:.45rem}
+  .faq p{font-size:.9rem;line-height:1.8}
+  .faq p + p{margin-top:.4rem}
+
+  /* ============ 마무리 ============ */
+  .closing{
+    background:linear-gradient(150deg,#123b36,#1b524a);color:#fdf8ec;border-radius:var(--radius);
+    border:2px solid var(--gold-line);padding:1.1rem 1.1rem 1.2rem;text-align:center;margin-bottom:.9rem;
+  }
+  .closing .big{font-size:1.15rem;font-weight:800;line-height:1.65;color:#f7e6bb}
+  .closing .three{display:grid;gap:.45rem;margin-top:.85rem;text-align:left}
+  .closing .three div{background:rgba(255,255,255,.08);border:1px solid rgba(220,196,138,.4);border-radius:10px;padding:.55rem .75rem;font-size:.92rem;line-height:1.7}
+  .closing .three b{color:#f7e6bb}
+
+  .invite{
+    background:#fffdf6;border:2px dashed var(--gold-line);border-radius:var(--radius);
+    padding:.9rem 1rem 1rem;margin-bottom:.9rem;
+  }
+  .invite h3{font-size:.98rem;color:var(--deep);margin-bottom:.3rem}
+  .invite p{font-size:.88rem;color:var(--muted);line-height:1.75}
+  .invite .url{
+    display:block;font-size:.82rem;font-weight:700;color:var(--teal);
+    word-break:break-all;margin:.5rem 0 .15rem;
+  }
+
+  .appendix{margin:1rem 0 0;border:2px dashed #c9bfa6;border-radius:var(--radius);background:#f9f5e9;padding:.9rem 1rem 1rem}
+  .appendix h2{font-size:1rem;color:var(--deep);margin-bottom:.35rem}
+  .appendix p{font-size:.86rem;color:var(--muted);line-height:1.75}
+  .appendix table{margin-top:.7rem;font-size:.82rem;min-width:0}
+  .appendix td,.appendix th{padding:.4rem .5rem}
+
+  .up{display:inline-flex;align-items:center;gap:.3rem;margin:.35rem 0 0;font-size:.82rem;font-weight:700;text-decoration:none;color:var(--teal);background:#fff;border:2px solid var(--line);border-radius:999px;padding:.25rem .75rem}
+  .up:hover{border-color:var(--teal)}
+
+  footer{
+    max-width:var(--maxw);margin:0 auto;padding:1.4rem 1.05rem 3rem;
+    font-size:.78rem;color:#6b6558;line-height:1.75;border-top:1px solid var(--line);text-align:center;
+  }
+  footer .fq{color:var(--deep);font-weight:700;font-size:.82rem}
+
+  /* ============ 인쇄 ============ */
+  @media print{
+    @page{margin:12mm 11mm}
+    html{font-size:10.4pt}
+    body{background:#fff;color:#000;line-height:1.5}
+    .topbar,.up,#printBtn,.copy,.hero-art{display:none !important}
+    .hero{background:#fff !important;color:#000;border-bottom:3px solid #000;padding:0 0 .5rem}
+    .hero-inner{grid-template-columns:1fr;gap:0}
+    .hero h1,.hero h1 .hl,.hero-sub,.quote,.eyebrow{color:#000 !important}
+    .hero h1{font-size:1.6rem}
+    .hero-meta{margin-top:.5rem}
+    .hero-meta div{background:#fff;border:1px solid #999;color:#000;padding:.3rem .45rem}
+    .hero-meta dt{color:#000 !important;font-size:.65rem}
+    .hero-meta dd{color:#000 !important;font-size:.8rem}
+    .sheet{margin:0;padding:0}
+    main{padding:0}
+    section{margin-bottom:.7rem}
+    .flow,.card,.poem,.prompt,.tip,.warn,.say,.closing,.faq details,.appendix,.invite,.steps > li,.oath > li,.fixlist li{
+      box-shadow:none !important;break-inside:avoid;page-break-inside:avoid;border-color:#999 !important;background:#fff !important;
+    }
+    .flow-list li{background:#fff !important;border-color:#999 !important}
+    .sec-head{background:#fff !important;color:#000;border:2px solid #000;padding:.35rem .6rem;break-after:avoid}
+    .sec-head h2{font-size:1.05rem;color:#000}
+    .sec-head .num{background:#fff;border:2px solid #000;color:#000}
+    .sec-head .time{background:#fff;border:1px solid #000;color:#000}
+    .sec-head .sub{color:#333}
+    .pill{background:#fff;color:#000;border:1px solid #000}
+    .poem,.poem .pl,.prompt,.prompt p{background:#fff !important;color:#000 !important;border-color:#999 !important}
+    .poem .pt,.poem .by,.prompt .ph{color:#333 !important}
+    .closing,.closing .big,.closing .three div{background:#fff !important;color:#000 !important;border:1px solid #999}
+    .short-frame{border:2px solid #000;box-shadow:none}
+    table{font-size:8.4pt;min-width:0}
+    th{background:#e8e8e8 !important;color:#000}
+    a{color:#000;text-decoration:none}
+  }
+
+  @media screen and (max-width:60rem){
+    .hero-inner{grid-template-columns:1fr}
+    .flow-list{grid-template-columns:repeat(3,minmax(0,1fr))}
+    .preview{grid-template-columns:1fr}
+  }
+  @media screen and (max-width:48rem){
+    .hero{padding:1.5rem .9rem 1.7rem}
+    .hero h1{font-size:1.68rem}
+    .hero-meta{grid-template-columns:1fr}
+    .flow-list{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .sec-head h2{font-size:1.1rem}
+    .sec-head .time{margin-left:0}
+    .fixlist li{grid-template-columns:1fr}
+    .fixlist li .copy{grid-column:1/2;justify-self:start}
+    .fixlist li .why{grid-column:1/2}
+    .short-frame{max-width:13rem}
+  }
+  @media screen and (max-width:26rem){
+    .brand{display:none}
+    .fontctl .label{display:none}
+    .flow-list{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body id="top">
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand"><b>현정 시인님과 함께</b> · 피클 AI 시범 안내</div>
+    <div class="tools">
+      <div class="fontctl" role="group" aria-label="글씨 크기 조절">
+        <span class="label">글씨</span>
+        <button type="button" id="fontDown" aria-label="글씨 작게">가−</button>
+        <span id="fontPct" aria-live="polite">100%</span>
+        <button type="button" id="fontUp" aria-label="글씨 크게">가+</button>
+        <button type="button" id="fontReset" aria-label="처음 크기로">처음</button>
+      </div>
+      <button type="button" id="printBtn" aria-label="인쇄하거나 PDF로 저장">🖨 인쇄 / PDF</button>
+    </div>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="hero-inner">
+    <div>
+      <p class="eyebrow">현정 시인님과 함께 · 피클 AI 시범</p>
+      <h1>시 한 편으로<br><span class="hl">유튜브 쇼츠</span>까지</h1>
+      <p class="hero-sub">복잡한 편집 앱 없이, 말 한마디로 시화·낭송·게시까지</p>
+      <p class="quote">“시는 그대로 두고,<br>말 한마디만 더하면 됩니다.”</p>
+      <dl class="hero-meta">
+        <div><dt>함께 보시는 분</dt><dd>현정 시인님<br>시니어 창작자</dd></div>
+        <div><dt>시범 시간</dt><dd>10분쯤<br>(손에 들고 보셔도 됩니다)</dd></div>
+        <div><dt>준비물</dt><dd>휴대폰 한 대<br>피클 앱</dd></div>
+        <div><dt>오늘의 시</dt><dd>《하늘 눈》<br>《배움으로 여는 아침》</dd></div>
+      </dl>
+    </div>
+    <aside class="hero-art" aria-label="완성된 쇼츠의 모습을 설명하는 작은 그림">
+      <p class="cap">완성되면 이런 모습입니다</p>
+      <div class="poem-mini" role="img" aria-label="짙은 초록 바탕에 노란 글씨로 시 네 줄이 올라가는 쇼츠 화면">
+        <div class="t">9 : 16 세로 영상</div>
+        <span>하늘</span>
+        <span>땅</span>
+        <span>사람의 일을</span>
+        <span>촘촘히 들여다 보다</span>
+      </div>
+      <p class="cap">노란 글씨가 아래에서 위로<br>한 줄씩 올라갑니다</p>
+    </aside>
+  </div>
+</div>
+
+<div class="sheet">
+  <div class="flow">
+    <h2>오늘의 순서 <span class="pill">다섯 걸음</span></h2>
+    <ul class="flow-list">
+      <li><span class="n">1</span><b>시 원문 준비</b>시 한 편을 그대로</li>
+      <li><span class="n">2</span><b>피클에 붙이기</b>채팅창에 붙여넣기</li>
+      <li><span class="n">3</span><b>말 한 줄 보내기</b>복사한 문장을 그대로</li>
+      <li><span class="n">4</span><b>기다리기</b>만드는 동안 차 한 잔</li>
+      <li><span class="n">5</span><b>확인하고 올리기</b>눈으로 보고 게시</li>
+    </ul>
+    <p class="flow-note"><b>이 페이지의 노란 단추</b>를 누르면 문장이 그대로 복사됩니다. 피클 채팅창에 붙여넣기만 하시면 됩니다.</p>
+  </div>
+</div>
+
+<main>
+
+<!-- ================= 1. 비교 ================= -->
+<section id="s1">
+  <div class="sec-head">
+    <span class="num">1</span>
+    <h2>왜 피클 AI가 편할까요?</h2>
+    <span class="time">1분</span>
+    <span class="sub">지금 하시는 방식과 나란히 놓고 보시면 한눈에 보입니다</span>
+  </div>
+
+  <div class="card">
+    <h3>지금까지는 이렇게 하셨습니다</h3>
+    <p>현정 시인님은 지금 <b>노트북LM(NotebookLM)으로 시화 그림</b>을 만드시고, <b>유튜브 쇼츠 만들기</b> 화면에서 무료 배경음악을 고르시고, <b>노란 글씨로 시 원문</b>을 한 줄씩 얹어 올리십니다. 결과는 참 좋습니다. 다만 앱을 네다섯 개 오가셔야 하고, 앱마다 화면이 달라서 배우실 때마다 새로 익히셔야 합니다.</p>
+    <div class="table-wrap">
+      <table>
+        <caption>같은 일을 하는 두 가지 길 — 오른쪽은 말 한마디로 끝납니다</caption>
+        <thead>
+          <tr>
+            <th scope="col">할 일</th>
+            <th scope="col">지금까지 (여러 앱)</th>
+            <th scope="col" class="pk">피클 AI (한 곳)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><b>시화 그림</b></td>
+            <td>노트북LM에 시를 넣고 그림을 만든다</td>
+            <td class="pk">“이 시로 9:16 시화 만들어 줘”</td>
+          </tr>
+          <tr>
+            <td><b>배경 음악</b></td>
+            <td>유튜브 무료 음악 목록에서 골라 붙인다</td>
+            <td class="pk">“잔잔한 피아노 음악 넣어 줘”</td>
+          </tr>
+          <tr>
+            <td><b>시 원문 글씨</b></td>
+            <td>쇼츠 화면에서 노란 글씨를 한 줄씩 얹는다</td>
+            <td class="pk">“글자가 아래에서 위로 올라가게 해 줘”</td>
+          </tr>
+          <tr>
+            <td><b>낭송 목소리</b></td>
+            <td>직접 녹음하거나, 목소리 없이 올린다</td>
+            <td class="pk">“여성 목소리로 낭송해 줘”</td>
+          </tr>
+          <tr>
+            <td><b>유튜브 올리기</b></td>
+            <td>제목·공개 설정을 직접 정해 올린다</td>
+            <td class="pk">“방금 만든 영상을 유튜브에 올려 줘”</td>
+          </tr>
+          <tr>
+            <td><b>고치기</b></td>
+            <td>처음부터 다시 만들거나, 손으로 자막을 고친다</td>
+            <td class="pk">“글씨를 더 크게”, “발음 다시” — 말로</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="say"><b>한 줄로 말하면</b> — 앱을 옮겨 다니지 않고, <b>피클 채팅창 한 곳</b>에 시 원문과 원하는 모습만 말하면 됩니다.</div>
+    <div class="tip"><b>지금 방식도 그대로 두세요.</b> 피클이 마음에 드시면 그때 하나씩 옮기시면 됩니다. 오늘은 <b>한 편만</b> 같이 만들어 보는 것이 목표입니다.</div>
+  </div>
+
+  <a class="up" href="#top" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">▲ 맨 위로</a>
+</section>
+
+<!-- ================= 2. 3단계 ================= -->
+<section id="s2">
+  <div class="sec-head">
+    <span class="num">2</span>
+    <h2>현정 시인님과 함께 해 보는 3단계</h2>
+    <span class="time">7분</span>
+    <span class="sub">시 원문 → 붙여넣기 → 확인하고 고치기</span>
+  </div>
+
+  <!-- 1단계 -->
+  <div class="card">
+    <h3>1단계 · 시 원문 준비하기 <span class="tag">1분</span></h3>
+    <p>이미 유튜브에 올리신 《하늘 눈》 그대로 해 보겠습니다. 시 원문은 이 네 줄입니다.</p>
+
+    <div class="poem">
+      <p class="pt">《하늘 눈》</p>
+      <div id="poemHaneul">
+        <span class="pl y">하늘</span>
+        <span class="pl y">땅</span>
+        <span class="pl y">사람의 일을</span>
+        <span class="pl y">촘촘히 들여다 보다</span>
+      </div>
+      <span class="by">현정 시인 · 유튜브 「현 정 시-그림tv」에 올리신 작품</span>
+    </div>
+    <div class="poem-tools">
+      <button type="button" class="copy" data-copy="poemHaneul">시 원문 복사하기</button>
+    </div>
+    <div class="tip"><b>복사해 두면 좋은 이유</b> — 2단계에서 피클 채팅창에 <b>그대로 붙여넣기</b>만 하면 됩니다. 손으로 옮겨 적지 않으셔도 됩니다.</div>
+
+    <p style="margin-top:1rem"><b>다른 시로도 해 보실 수 있습니다.</b> 차동연님의 《배움으로 여는 아침》은 이미 시노래(MP3)까지 만드셨으니, 그 파일을 쓰는 연습에 좋습니다.</p>
+    <div class="poem">
+      <p class="pt">《배움으로 여는 아침》</p>
+      <div id="poemBaeum">
+        <span class="pl">겨울바람은 차갑지만</span>
+        <span class="pl">배움의 마음은 따뜻합니다.</span>
+        <span class="pl">세월이 쌓아 준 지혜에</span>
+        <span class="pl">새로운 기술의 날개를 달고</span>
+        <span class="pl">오늘도 세상과 소통하며</span>
+        <span class="pl">내일의 꿈을 향해 걸어갑니다.</span>
+      </div>
+      <span class="by">차동연(연작가)</span>
+    </div>
+    <div class="poem-tools">
+      <button type="button" class="copy" data-copy="poemBaeum">시 원문 복사하기</button>
+    </div>
+  </div>
+
+  <!-- 2단계 -->
+  <div class="card">
+    <h3>2단계 · 피클 AI에 그대로 붙여 넣기 <span class="tag">4분</span></h3>
+    <ol class="steps">
+      <li><b>피클 앱을 엽니다.</b> 아래쪽 <span class="key">채팅</span> 화면이 첫 화면입니다.</li>
+      <li><b>입력창을 길게 눌러</b> <span class="key">붙여넣기</span> — 방금 복사한 시 원문이 들어갑니다. 보내기(↑)를 누릅니다.</li>
+      <li><b>아래 문장을 복사해서</b> 이어서 보냅니다. 노란 단추를 누르면 복사됩니다.</li>
+      <li><b>몇 분 기다립니다.</b> 만드는 동안 “다 되면 알려 줘”라고 미리 말해 두시면 차 한 잔 하실 수 있습니다.</li>
+    </ol>
+
+    <div class="prompt">
+      <p class="ph"><b>주문 문장 A</b> — 시화·낭송·음악·상향 스크롤까지 한 번에</p>
+      <p id="pA">이 시로 9:16 시화 만들고, 여성 목소리 낭송과 잔잔한 피아노 음악 넣어서 글자가 아래에서 위로 올라가는 유튜브 쇼츠 만들어 줘.</p>
+      <button type="button" class="copy" data-copy="pA">문장 복사하기</button>
+    </div>
+
+    <div class="prompt">
+      <p class="ph"><b>주문 문장 B</b> — 다 만든 뒤에, 유튜브에 올리기까지</p>
+      <p id="pB">방금 만든 영상을 유튜브 재생목록에 공개로 올려줘.</p>
+      <button type="button" class="copy" data-copy="pB">문장 복사하기</button>
+    </div>
+
+    <div class="prompt">
+      <p class="ph"><b>주문 문장 C</b> — 직접 만든 시노래(MP3)가 있을 때</p>
+      <p id="pC">(MP3 파일 첨부 후) 이 노래에 맞춰 시 원문이 위로 올라가는 쇼츠 영상 만들어 줘.</p>
+      <button type="button" class="copy" data-copy="pC">문장 복사하기</button>
+    </div>
+
+    <div class="tip"><b>MP3 올리는 법</b> — 채팅창 옆 <b>＋</b>를 누르고 <b>파일</b>을 골라, 휴대폰에 있는 노래 파일을 선택하시면 됩니다. (예: 수노로 만든 《배움으로 여는 아침》 노래)</div>
+    <div class="warn"><b>B는 꼭 A가 끝난 뒤에.</b> 그리고 공개로 올리는 일은 <b>세상에 나가는 일</b>입니다. 올리기 전에 피클이 한 번 확인을 구합니다 — 그때 <b>영상과 제목을 눈으로 보시고</b> 눌러 주세요.</div>
+  </div>
+
+  <!-- 3단계 -->
+  <div class="card">
+    <h3>3단계 · 완성본을 보고, 말로 고치기 <span class="tag">2분</span></h3>
+    <p>마음에 안 드는 곳이 있으면 <b>처음부터 다시 만들지 않으셔도 됩니다.</b> 아래처럼 말 한마디면 피클이 그 부분만 고쳐 줍니다. <b>한 번에 하나씩</b> 말하시면 잘 통합니다.</p>
+
+    <ul class="fixlist">
+      <li>
+        <span class="fx" id="f1">“글자를 한 줄씩 나눠 줘.”</span>
+        <button type="button" class="copy small" data-copy="f1">복사</button>
+        <span class="why">시의 줄이 붙어 나올 때</span>
+      </li>
+      <li>
+        <span class="fx" id="f2">“글씨를 더 크게, 노란색으로 해 줘.”</span>
+        <button type="button" class="copy small" data-copy="f2">복사</button>
+        <span class="why">현정 시인님 쇼츠처럼 노란 글씨로</span>
+      </li>
+      <li>
+        <span class="fx" id="f3">“목소리 발음이 뭉개졌어. 다시 또렷하게 해 줘.”</span>
+        <button type="button" class="copy small" data-copy="f3">복사</button>
+        <span class="why">낭송이 잘 안 들릴 때</span>
+      </li>
+      <li>
+        <span class="fx" id="f4">“남성 목소리와 여성 목소리 두 가지로 만들어 줘.”</span>
+        <button type="button" class="copy small" data-copy="f4">복사</button>
+        <span class="why">두 편을 나란히 들어 보고 고르실 때</span>
+      </li>
+      <li>
+        <span class="fx" id="f5">“음악을 조금 더 잔잔하게 바꿔 줘.”</span>
+        <button type="button" class="copy small" data-copy="f5">복사</button>
+        <span class="why">음악이 시를 덮을 때</span>
+      </li>
+      <li>
+        <span class="fx" id="f6">“글자가 올라오는 속도를 조금 느리게 해 줘.”</span>
+        <button type="button" class="copy small" data-copy="f6">복사</button>
+        <span class="why">읽기 전에 지나가 버릴 때</span>
+      </li>
+    </ul>
+    <div class="say"><b>이렇게 말해도 됩니다</b> — “조금 더 천천히”, “시인님 마음에 들게”, “다시 한 번”. 말로 하시면 됩니다. 컴퓨터 용어는 하나도 몰라도 됩니다.</div>
+  </div>
+
+  <a class="up" href="#top" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">▲ 맨 위로</a>
+</section>
+
+<!-- ================= 3. 완성 모습 ================= -->
+<section id="s3">
+  <div class="sec-head">
+    <span class="num">3</span>
+    <h2>완성되면 이런 모습입니다</h2>
+    <span class="time">1분</span>
+    <span class="sub">시 원문이 아래에서 위로 한 줄씩 올라가고, 그 위에 낭송이 흐릅니다</span>
+  </div>
+
+  <div class="card">
+    <div class="preview">
+      <figure>
+        <div class="short-frame" role="img" aria-label="9대 16 세로 화면에 노란 시 원문이 놓이고 아래에 재생 막대가 있는 쇼츠 화면 그림">
+          <span class="st">하늘 눈</span>
+          <span class="sl">하늘</span>
+          <span class="sl">땅</span>
+          <span class="sl">사람의 일을</span>
+          <span class="sl">촘촘히 들여다 보다</span>
+          <span class="bar"><i></i></span>
+        </div>
+        <figcaption>모양을 설명하려고 그린 그림입니다. 실제 영상은 조금 다를 수 있습니다.</figcaption>
+      </figure>
+      <div class="preview-txt">
+        <h3>화면에서 확인하실 세 가지</h3>
+        <ul>
+          <li><b>시 원문</b>이 틀리지 않았는지 — 글자 하나까지</li>
+          <li><b>낭송 목소리</b>가 또렷하고, 시의 숨결에 맞는지</li>
+          <li><b>음악</b>이 시를 덮지 않고 잔잔히 깔리는지</li>
+        </ul>
+        <div class="tip" style="margin-top:.8rem"><b>마음에 드시면</b> 그때 유튜브에 올리면 됩니다. 주문 문장 B를 그대로 보내시면 됩니다.</div>
+      </div>
+    </div>
+  </div>
+
+  <a class="up" href="#top" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">▲ 맨 위로</a>
+</section>
+
+<!-- ================= 4. FAQ ================= -->
+<section id="faq">
+  <div class="sec-head">
+    <span class="num">?</span>
+    <h2>자주 묻는 질문</h2>
+    <span class="time">질문 시간</span>
+    <span class="sub">시인님 눈높이로, 실제로 많이 나오는 질문만 모았습니다</span>
+  </div>
+
+  <div class="faq">
+    <details open>
+      <summary>따로 자동화 프로그램을 사거나 깔아야 하나요?</summary>
+      <p><b>아니요.</b> 피클 AI 채팅창 하나면 됩니다. 돈을 주고 사는 편집 프로그램도, 따로 설치하는 자동화 프로그램도 필요 없습니다.</p>
+    </details>
+    <details open>
+      <summary>내가 직접 만든 그림이나 음악도 쓸 수 있나요?</summary>
+      <p><b>네.</b> 사진이나 MP3 파일을 올리면 그대로 써 줍니다. 노트북LM으로 그리신 시화 그림을 올려 “이 그림에 시 원문을 얹어 줘”라고 하셔도 됩니다.</p>
+    </details>
+    <details>
+      <summary>제 목소리로 낭송할 수 있나요?</summary>
+      <p>피클은 여성·남성 목소리로 읽어 줍니다. 시인님 목소리를 꼭 넣고 싶으시면 <b>휴대폰으로 직접 낭송을 녹음</b>해서 그 파일을 올려 주세요. 그 음성에 맞춰 글자가 올라가게 만들 수 있습니다.</p>
+    </details>
+    <details>
+      <summary>시가 노란 글씨로 나오나요?</summary>
+      <p>“노란 글씨로 해 줘”라고 말하시면 됩니다. 색도, 글씨체도, 크기도 말로 정하실 수 있습니다. 현정 시인님 쇼츠처럼 하시려면 <b>“노란 글씨, 큰 글씨로”</b>라고 하시면 됩니다.</p>
+    </details>
+    <details>
+      <summary>몇 분이나 걸리나요?</summary>
+      <p>시화 그림은 금방 나오고, 영상은 몇 분 걸립니다. 만드는 동안 “<b>다 되면 알려 줘</b>”라고 해 두시면, 다 된 뒤에 알려 줍니다.</p>
+    </details>
+    <details>
+      <summary>유튜브에 올릴 때 AI라고 표시해야 하나요?</summary>
+      <p>유튜브는 <b>AI로 만든 목소리나 그림이 들어간 영상</b>에 ‘합성된 콘텐츠’ 표시를 하도록 안내하고 있습니다. 올릴 때 피클이 물어보면 <b>사실대로 표시해 달라</b>고 하시면 됩니다. 숨길 일이 아니라, 요즘은 오히려 당당히 밝히는 쪽이 좋습니다.</p>
+    </details>
+    <details>
+      <summary>잘못 올렸어요. 지울 수 있나요?</summary>
+      <p>지울 수 있습니다. 다만 <b>지우는 일은 피클이 먼저 물어봅니다.</b> 급하면 유튜브 앱에서 직접 <b>비공개</b>로 바꾸시면 먼저 내려갑니다.</p>
+    </details>
+    <details>
+      <summary>글씨가 작아서 안 보여요</summary>
+      <p>이 페이지 위쪽의 <b>가+</b>를 누르시면 글씨가 커집니다. 피클 화면 글씨는 <b>나의 피클 → 화면 및 디자인</b>에서 크게 하실 수 있습니다.</p>
+    </details>
+    <details>
+      <summary>돈이 드나요?</summary>
+      <p>지금은 따로 결제하는 요금제가 없습니다. 대신 <b>하루에 쓸 수 있는 사용량 한도</b>가 있고, 한도는 매일 새벽에 새로 채워집니다. 오늘 얼마나 썼는지는 <b>나의 피클</b> 화면 맨 위에서 보실 수 있습니다.</p>
+    </details>
+  </div>
+
+  <a class="up" href="#top" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">▲ 맨 위로</a>
+</section>
+
+<!-- ================= 5. 안전 ================= -->
+<section id="safety">
+  <div class="sec-head">
+    <span class="num">✿</span>
+    <h2>시인님이 지키실 네 가지</h2>
+    <span class="time">1분</span>
+    <span class="sub">좋은 비서에게도 “이건 내 허락 없이는 하지 마” 하는 선이 있습니다</span>
+  </div>
+
+  <ol class="oath">
+    <li><b>올리기 전에 눈으로 확인합니다.</b> 유튜브에 공개로 올라가면 세상에 나가는 일입니다. 영상·제목·공개 범위를 한 번 보시고 누르세요.</li>
+    <li><b>비밀번호·인증번호는 채팅에 쓰지 않습니다.</b> 채팅창은 편지와 같습니다. 그런 것은 앱이 따로 물어보는 화면에서만 넣으세요.</li>
+    <li><b>돈이 나가는 일은 먼저 물어봅니다.</b> 결제·예약 화면이 뜨면 꼭 읽어 보시고, 필요 없으면 취소를 누르세요.</li>
+    <li><b>시 원문과 사진은 원본을 따로 보관합니다.</b> 휴대폰 메모나 종이 공책에 한 벌 더 두시면, 언제든 다시 만들 수 있습니다.</li>
+  </ol>
+
+  <a class="up" href="#top" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">▲ 맨 위로</a>
+</section>
+
+<!-- ================= 마무리 ================= -->
+<section id="closing">
+  <div class="sec-head">
+    <span class="num">✓</span>
+    <h2>오늘의 마무리</h2>
+    <span class="time">1분</span>
+    <span class="sub">한 편만 성공하시면 오늘은 충분합니다</span>
+  </div>
+
+  <div class="closing">
+    <p class="big">오늘의 세 문장</p>
+    <div class="three">
+      <div>하나. <b>시는 그대로</b> 두고, 원하는 모습만 말하면 됩니다.</div>
+      <div>둘. <b>앱은 하나</b> — 피클 채팅창에서 시작해서 끝납니다.</div>
+      <div>셋. <b>올리기 전 확인</b> — 공개로 나가는 일은 눈으로 보고 누릅니다.</div>
+    </div>
+    <p style="margin-top:.9rem;font-size:.95rem;color:#f2e4c2">오늘의 숙제 — <b>시 한 편을 골라 “이 시로 시화 만들어 줘”</b> 해 보시면 됩니다.</p>
+  </div>
+
+  <div class="invite">
+    <h3>시인님도 피클로 직접 물어보시려면</h3>
+    <p>궁금한 것이 생기면 피클에게 바로 물어보시면 됩니다. 아래 초대 링크로 들어오시면 됩니다.</p>
+    <span class="url">https://pickle.com/i/NL29PNS8JC92</span>
+    <button type="button" class="copy dark small" data-copy-text="https://pickle.com/i/NL29PNS8JC92">초대 링크 복사</button>
+  </div>
+
+  <div class="appendix">
+    <h2>부록 · 시범 보여 주실 때의 순서 (10분)</h2>
+    <p>인쇄해서 옆에 두고 보시면 됩니다. (인쇄하면 이 부록도 함께 나옵니다.)</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th scope="col">시간</th><th scope="col">할 일</th><th scope="col">확인</th></tr></thead>
+        <tbody>
+          <tr><td>0~1분</td><td>「지금 하시는 방식과 똑같은 일을, 앱 하나로 해 보자」라고 말씀드리기.</td><td>☐</td></tr>
+          <tr><td>1~2분</td><td>1부 비교 표를 손가락으로 짚으며 — 노트북LM·쇼츠 만들기·무료 음악을 오가시던 일.</td><td>☐</td></tr>
+          <tr><td>2~3분</td><td>1단계 — 《하늘 눈》 시 원문을 화면에 띄우고, <b>시 원문 복사하기</b>를 함께 누르기.</td><td>☐</td></tr>
+          <tr><td>3~7분</td><td>2단계 — 실제로 붙여넣고 주문 문장 A를 보내기. 기다리는 동안 B·C 설명.</td><td>☐</td></tr>
+          <tr><td>7~9분</td><td>3단계 — 나온 영상을 함께 보고, 고치기 문장 중 하나를 실제로 말해 보기.</td><td>☐</td></tr>
+          <tr><td>9~10분</td><td>네 가지 약속 짚고, 시인님이 직접 한 번 해 보시게 하기. 질문 받기.</td><td>☐</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="margin-top:.6rem"><b>준비물</b> — 이 페이지를 연 노트북이나 태블릿, 피클 앱을 연 휴대폰, 시 원문 한 편. 와이파이가 약하면 휴대폰 데이터로 열어도 됩니다.</p>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <p class="fq">시 한 편으로 유튜브 쇼츠까지 · 피클 AI 시범 안내</p>
+  <p>현정 시인님과 시니어 창작자를 위해 만들었습니다 · 차동연(연작가)</p>
+  <p>이 페이지는 인터넷이 없어도 열립니다. 위쪽 <b>가− / 가+</b>로 글씨를 조절하세요.</p>
+</footer>
+
+<script>
+(function () {
+  var KEY = "poem-shorts-pickle-fontsize";
+  var MIN = 18, MAX = 44, STEP = 2, DEF = 20;
+  var root = document.documentElement;
+  var pct = document.getElementById("fontPct");
+  var down = document.getElementById("fontDown");
+  var up = document.getElementById("fontUp");
+  var reset = document.getElementById("fontReset");
+  var current = DEF;
+
+  function read() {
+    try {
+      var v = parseInt(window.localStorage.getItem(KEY), 10);
+      if (!isNaN(v) && v >= MIN && v <= MAX) { return v; }
+    } catch (e) {}
+    return DEF;
+  }
+  function paint() {
+    root.style.fontSize = current + "px";
+    if (pct) { pct.textContent = Math.round((current / DEF) * 100) + "%"; }
+    if (down) { down.disabled = current <= MIN; }
+    if (up) { up.disabled = current >= MAX; }
+  }
+  function save() {
+    try { window.localStorage.setItem(KEY, String(current)); } catch (e) {}
+  }
+  function set(px) {
+    current = Math.min(MAX, Math.max(MIN, px));
+    paint(); save();
+  }
+  if (down) { down.addEventListener("click", function () { set(current - STEP); }); }
+  if (up) { up.addEventListener("click", function () { set(current + STEP); }); }
+  if (reset) { reset.addEventListener("click", function () { set(DEF); }); }
+
+  document.addEventListener("keydown", function (e) {
+    if (!(e.altKey || e.ctrlKey)) { return; }
+    if (e.key === "+" || e.key === "=") { e.preventDefault(); set(current + STEP); }
+    if (e.key === "-" || e.key === "_") { e.preventDefault(); set(current - STEP); }
+    if (e.key === "0") { e.preventDefault(); set(DEF); }
+  });
+
+  current = read();
+  paint();
+
+  var printBtn = document.getElementById("printBtn");
+  if (printBtn) {
+    printBtn.addEventListener("click", function () { window.print(); });
+  }
+
+  function flash(btn) {
+    if (!btn.getAttribute("data-label")) { btn.setAttribute("data-label", btn.textContent); }
+    btn.textContent = "복사되었습니다 ✓";
+    btn.classList.add("copied");
+    setTimeout(function () {
+      btn.textContent = btn.getAttribute("data-label");
+      btn.classList.remove("copied");
+    }, 1800);
+  }
+  function fallbackCopy(text, btn) {
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed";
+    ta.style.top = "-1000px";
+    ta.style.left = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand("copy"); flash(btn); }
+    catch (e) { btn.textContent = "글을 길게 눌러 직접 복사해 주세요"; }
+    document.body.removeChild(ta);
+  }
+  function copyText(text, btn) {
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(text).then(function () { flash(btn); }, function () { fallbackCopy(text, btn); });
+    } else {
+      fallbackCopy(text, btn);
+    }
+  }
+  function nodeText(el) {
+    var out = [];
+    for (var i = 0; i < el.children.length; i++) {
+      var t = (el.children[i].innerText || el.children[i].textContent || "").replace(/\u00a0/g, " ").trim();
+      if (t) { out.push(t); }
+    }
+    return out.length ? out.join("\n") : (el.innerText || el.textContent || "").trim();
+  }
+  var copyBtns = document.querySelectorAll("[data-copy], [data-copy-text]");
+  for (var i = 0; i < copyBtns.length; i++) {
+    (function (btn) {
+      btn.addEventListener("click", function () {
+        var id = btn.getAttribute("data-copy");
+        var text = btn.getAttribute("data-copy-text");
+        if (id) {
+          var el = document.getElementById(id);
+          text = el ? nodeText(el) : "";
+        }
+        if (text) { copyText(text, btn); }
+      });
+    })(copyBtns[i]);
+  }
+})();
+</script>
+</body>
+</html>
